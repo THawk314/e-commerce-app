@@ -1,4 +1,65 @@
+function renderBooks(filter) {
+  const booksWrapper = document.querySelector('.books');
 
+  const books = getBooks();
+
+  if (filter === 'LOW_TO_HIGH') {
+   books.sort((a, b) => a.originalPrice - b.originalPrice);
+  }
+  else if (filter === 'HIGH_TO_LOW') {
+   books.sort((a, b) => b.originalPrice - a.originalPrice);
+
+  }
+  else if (filter === 'RATING') {
+   books.sort((a, b) => b.rating - a.rating);
+  }
+
+  const booksHtml = books.map((book) => {
+    return `<div class="book">
+    <figure class="book__img--wrapper">
+      <img class="book__img" src="${book.url}" alt="">
+    </figure>
+    <div class="book__title">
+      ${book.title}
+    </div>
+    <div class="book__ratings">
+      ${ratingsHTML(book.rating)}
+    </div>
+    <div class="book__price">
+      <span>$${book.originalPrice.toFixed(2)}</span> 
+    </div>
+  </div>`
+  })
+
+  /* JOIN
+  .join to make array into a long string without ' ' wrapping each object on screen */
+
+  .join("");
+
+  booksWrapper.innerHTML = booksHtml
+}
+
+function ratingsHTML(rating) {
+  let ratingHTML = "";
+  for (let i = 0; i < Math.floor(rating); ++i) {
+    ratingHTML += '<i class="fas fa-star"></i>';
+  }
+
+  // ADD HALF STAR IF IT'S NOT AN INTEGER (!Number.isInteger) ! makes it opposite
+
+  if (!Number.isInteger(rating)) {
+    ratingHTML += '<i class="fas fa-star-half-alt"></i>';
+  }
+  return ratingHTML;
+}
+
+function filterBooks(event) {
+  renderBooks(event.target.value);
+}
+
+setTimeout(() => {
+  renderBooks();
+});
 
 // FAKE DATA
 function getBooks() {
