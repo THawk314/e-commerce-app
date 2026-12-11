@@ -474,7 +474,7 @@ select {
 }
 
 .fa-spinner {
-  animation: rotate 600ms infinite linear;
+  animation: rotate 650ms infinite linear;
 }
 
 @keyframes rotate {
